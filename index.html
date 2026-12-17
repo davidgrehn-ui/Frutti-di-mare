@@ -77,7 +77,7 @@ canvas{display:block;image-rendering:pixelated;image-rendering:crisp-edges}
  #pad button{pointer-events:auto;flex:none;width:clamp(62px,18vmin,92px);height:clamp(62px,18vmin,92px);max-width:none;border-radius:50%;padding:0;font-size:9px;opacity:.5;border:2px solid #fff8}
  #pad button.on{opacity:.85}}
 @media (pointer:coarse) and (orientation:portrait){#turn{display:block}}
-@media (pointer:coarse) and (orientation:landscape){body{padding-left:0;padding-right:0}#pad{padding-left:calc(8px + env(safe-area-inset-left));padding-right:calc(8px + env(safe-area-inset-right))}header{position:fixed;top:calc(env(safe-area-inset-top) + 34px);right:calc(env(safe-area-inset-right) + 6px);padding:0;z-index:4;background:none}h1{display:none}header .tools{gap:6px}header button{min-height:34px;padding:0 10px;font-size:9px;opacity:.72}#stage{padding:0}#frame{border:0;box-shadow:none;border-radius:0}#turn{display:none}}
+@media (pointer:coarse) and (orientation:landscape){body{padding-left:0;padding-right:0}#pad{padding-left:calc(8px + env(safe-area-inset-left));padding-right:calc(8px + env(safe-area-inset-right))}header{position:fixed;top:calc(env(safe-area-inset-top) + 34px);right:calc(env(safe-area-inset-right) + 6px);padding:0;z-index:4;background:none}h1{display:none}header .tools{gap:6px}header button{min-height:34px;padding:0 10px;font-size:9px;opacity:.72}#stage{position:fixed;inset:0;padding:0;z-index:1}#frame{border:0;box-shadow:none;border-radius:0}#turn{display:none}}
 #rot{display:none}
 @media (pointer:coarse) and (orientation:portrait){body:not(.rotok) #rot{display:flex;position:fixed;inset:0;z-index:20;flex-direction:column;align-items:center;justify-content:center;gap:26px;background:rgba(6,20,40,.95);padding:24px;text-align:center}}
 #rot .ph{width:56px;height:96px;border:4px solid var(--sand);border-radius:10px;position:relative;animation:rot 2.4s ease-in-out infinite}
@@ -693,10 +693,10 @@ let last=0,acc=0;
 const padEl=$('pad');let padV='';
 function loop(t){requestAnimationFrame(loop);syncStart();const pv=state==='play'?'visible':'hidden';if(pv!==padV){padV=pv;padEl.style.visibility=pv}if(!last)last=t;acc+=Math.min(100,t-last);last=t;while(acc>=1000/60){update();acc-=1000/60}draw()}
 function resize(){const tn=document.getElementById('turn'),th=tn&&tn.offsetParent?tn.offsetHeight+10:0,m=isTouch?(matchMedia('(orientation:landscape)').matches?0:16):28,aw=Math.max(100,stageEl.clientWidth-m),ah=Math.max(100,stageEl.clientHeight-m-th);
- W=Math.max(isTouch&&aw<ah?216:240,Math.min(480,Math.round(H*aw/ah/2)*2));cv.width=W*2;cv.height=H*2;ctx.imageSmoothingEnabled=false;
+ W=Math.max(isTouch&&aw<ah?216:240,Math.min(640,Math.round(H*aw/ah/2)*2));cv.width=W*2;cv.height=H*2;ctx.imageSmoothingEnabled=false;
  const sc=Math.min(aw/W,ah/H);cv.style.width=Math.floor(W*sc)+'px';cv.style.height=Math.floor(H*sc)+'px';
  const pr=document.getElementById('safe');if(pr){const cs=getComputedStyle(pr);insL=(parseFloat(cs.paddingLeft)||0)/sc;insR=(parseFloat(cs.paddingRight)||0)/sc}}
-const ro=new ResizeObserver(resize);ro.observe(stageEl);
+const ro=new ResizeObserver(resize);ro.observe(stageEl);addEventListener('orientationchange',()=>setTimeout(resize,350));if(window.visualViewport)visualViewport.addEventListener('resize',()=>resize());
 
 setInterval(()=>{if(!AC||muted||state!=='play'){mNext=0;return}const step=.15-stage*.007,now=AC.currentTime,tr=[0,2,3,5,7][stage],lead=['square','triangle','square','sawtooth','square'][stage];if(mNext<now)mNext=now+.05;
  while(mNext<now+.25){const w=mNext-now,idx=mStep%256,sec=idx>>7,k=idx&127,bar=k>>3,sl=k&7,ch=CH[SONG[sec][bar]].map(n=>n+tr),loop=Math.floor(mStep/256);
