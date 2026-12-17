@@ -775,7 +775,7 @@ async function saveEntry(){const name=(hn.value.trim()||'ANONYMOUS').toUpperCase
  if(FB.projectId){try{await fbSave(id,entry);fbRefresh()}catch(e){saveLocal()}}else saveLocal()}
 loadLocal();
 /* shared high scores via Firebase Firestore (REST). Fill in projectId and apiKey to turn it on; empty = scores stay on this device */
-const FB={projectId:'',apiKey:''};
+const FB={projectId:'frutti-di-mare-19f0b',apiKey:'AIzaSyBeFuG23nMcllVEdKX6mcx_E3jHjHlgkhA'};
 const fbURL=p=>'https://firestore.googleapis.com/v1/projects/'+FB.projectId+'/databases/(default)/documents'+p+(p.includes('?')?'&':'?')+'key='+FB.apiKey;
 async function fbRefresh(){if(!FB.projectId)return;try{const r=await fetch(fbURL(':runQuery'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({structuredQuery:{from:[{collectionId:'scores'}],orderBy:[{field:{fieldPath:'score'},direction:'DESCENDING'}],limit:10}})});if(!r.ok)throw 0;const j=await r.json();
  let list=j.filter(x=>x.document).map(x=>{const f=x.document.fields||{};return clean({id:x.document.name.split('/').pop(),name:f.name&&f.name.stringValue,score:f.score&&+f.score.integerValue,stage:f.stage&&+f.stage.integerValue,done:f.done&&f.done.booleanValue,at:f.at&&+f.at.integerValue})});
