@@ -256,8 +256,8 @@ let state='title',st=0,frame=0,dist=0,stage=0,stageT=0,lives=3,score=0,obs=[],pa
 let insL=0,insR=0;const PX=isTouch?86:40;
 let P={x:PX,y:GY,vy:0,on:true,duck:false,inv:0,jt:0};
 let jq=0,jh=false,dk=false;
-const SPD=[1.8,2.2,2.6,3.0,3.4],LEN=[1320,1320,1320,1320,1500];
-const POOL=[['rock','weed','fishG','rock'],['rock','weed','wobL','fishG','coral'],['rock','hang','coral','fishL','wobL','weed'],['rock','hang','coral','puff','wobH','fishL','anchor','weed'],['anchor','hang','coral','puff','wobL','wobH','fishG','fishL','rock']];
+const SPD=[1.6,1.95,2.3,2.65,3.0],LEN=[1320,1320,1320,1320,1500];
+const POOL=[['rock','weed','fishG','rock'],['rock','weed','wobL','fishG','coral'],['rock','hang','coral','fishL','wobL','weed'],['rock','hang','coral','puff','wobL','fishL','hang','weed'],['hang','coral','puff','wobL','fishG','fishL','rock','hang','wobL']];
 const ART=['A SHRIMP','A CRAB','A SEA URCHIN','A SPINY LOBSTER','A LOBSTER'];
 const SCN={trap:{len:120,next:'boat'},boat:{len:240,next:'harbor'},harbor:{len:280,next:'kitchen'},kitchen:{len:210,next:'waiter'},waiter:{len:230,next:'served'}};
 const bubbles=Array.from({length:22},(_,i)=>({x:hash(i)*400,y:hash(i+50)*H,r:hash(i+9)<.3?1.2:.6,s:.2+hash(i+3)*.4}));
@@ -288,9 +288,9 @@ function hb(o){switch(o.t){
  case'weed':return[o.x+1,GY-o.h,5,o.h];
  case'coral':return[o.x+2,GY-22,9,22];
  case'jelly':{const b=jb(o);return[o.x+1,b-12,11,12]}
- case'hang':{const ox=Math.sin(o.ph)*1.2;return[o.x+ox+1,GY-25,12,18]}
+ case'hang':{const ox=Math.sin(o.ph)*1.2;return[o.x+ox+1,0,12,GY-7]}
  case'anchor':return[o.x+3,GY-18,8,18];
- case'wobL':case'wobH':{const y=wobY(o);return[o.x+1,y+.5,14,6.5]}
+ case'wobL':case'wobH':{const y=wobY(o);return[o.x-2,0,17,y+7]}
  case'fishG':case'fishL':{const y=fishY(o);return[o.x+1,y+1,16,6]}
  case'puff':return[o.x+1,GY-11,11,10];
  case'bonus':{const y=o.y+Math.sin(o.ph)*2;return[o.x-1,y-7,12,13]}
@@ -406,7 +406,7 @@ function drawObs(o){const x=o.x;switch(o.t){
   for(let y=top-1,k=0;y>-4;y-=2.6,k++){const sw=ox*(y/top);if(k%2)R(ax+6.6+sw,y-1.4,.9,2.8,'#3d4650');else{E(ax+7+sw,y,1.3,1.6,'#3d4650');E(ax+7+sw,y,.5,.8,'#164e7c')}}
   put(ANCH,ax,top);break}
  case'anchor':put(ANCH,x,GY-19);for(let i=0;i<6;i++){if(i%2)R(x+14+i*2,GY-1.4,1.8,.9,'#3d4650');else{E(x+15+i*2,GY-1,1.2,.9,'#3d4650');R(x+14.8+i*2,GY-1.2,.5,.5,'#e6bf66')}}break;
- case'wobL':case'wobH':{const y=wobY(o);L(x+.3,y+3.5,x-55,-2,'rgba(235,248,255,.6)');put(WOB[Math.floor(frame/8)%2],x,y);break}
+ case'wobL':case'wobH':{const y=wobY(o);L(x+.3,y+3.5,x-8,-2,'rgba(235,248,255,.6)');put(WOB[Math.floor(frame/8)%2],x,y);break}
  case'fishG':case'fishL':put(FISH[Math.floor(frame/6)%2],x,fishY(o));break;
  case'puff':put(PUFF,x,GY-12+Math.round(Math.sin(frame*.1+o.x*.05)));break;
  case'bonus':{const y=o.y+Math.sin(o.ph)*2;E(x+5,y-1,8,8,'rgba(255,170,230,.18)');E(x+5,y-2,5.5,5,'rgba(255,200,240,.22)');put(JELLY[Math.floor(frame/10)%2],x,y-8,.7);if((frame+Math.floor(o.x))%40<12){R(x+11,y-9,.5,3,'#fff');R(x+10,y-8,2.5,.5,'#fff')}break}
