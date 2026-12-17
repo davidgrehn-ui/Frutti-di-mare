@@ -2,7 +2,7 @@
 
 Survive to the end and become a lobster dinner! A 16-bit seabed runner: start as a shrimp, evolve into a crab, sea urchin, spiny lobster and lobster, then ride the ending from fishing boat to restaurant table.
 
-**Play:** https://davidgrehn-ui.github.io/frutti-di-mare/
+**Play:** https://davidgrehn-ui.github.io/Frutti-di-mare/
 
 - Phone: tap to jump (hold to glide), Duck button to duck. Best in landscape. Add to Home Screen for full-screen play.
 - Computer: Space / ↑ to jump, ↓ to duck, P pause, M sound.
