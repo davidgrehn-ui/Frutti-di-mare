@@ -338,7 +338,7 @@ function spawn(){const pool=POOL[stage],t=pool[Math.floor(Math.random()*pool.len
  const minGap=speed*44+30;gap=minGap+Math.random()*90;
  if(Math.random()<.4){const p=mk('bonus');p.x=W+10+gap*.5;obs.push(p)}}
 
-function evolve(){stage++;stageT=0;const gain=lives<3;lives=Math.min(3,lives+1);P.inv=120;spawnPause=110;flash=14;banner={a:'DU BLEV '+ART[stage]+'!',b:gain?'+1 LIV':'BRA JOBBAT!',t:160};sfx('evo');burst(P.x+8,P.y-6,'#fff',24)}
+function evolve(){stage++;stageT=0;const gain=lives<3,got=3-lives;lives=3;P.inv=120;spawnPause=110;flash=14;banner={a:'DU BLEV '+ART[stage]+'!',b:gain?(got>1?'+'+got+' LIV':'+1 LIV')+' - FULLA HJÄRTAN!':'BRA JOBBAT!',t:160};sfx('evo');burst(P.x+8,P.y-6,'#fff',24)}
 
 function stepPlay(){
  speed=(SPD[stage]+stageT/LEN[stage]*.25)*MODEF();dist+=speed;score+=speed*.1;stageT++;
