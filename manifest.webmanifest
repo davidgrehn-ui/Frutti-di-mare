@@ -1,7 +1,7 @@
 {
   "name": "Frutti di Mare",
   "short_name": "Frutti di Mare",
-  "description": "Survive to the end and become a lobster dinner!",
+  "description": "Överlev till slutet och bli en hummermiddag!",
   "start_url": "./",
   "scope": "./",
   "display": "fullscreen",
