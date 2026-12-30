@@ -132,9 +132,13 @@ function crab(f){const C1='#ee4b2b',C2='#b52e1a',C3='#ff8a6a';
   L(m(4.5),6,m(6.5),3.2,C2,1);E(m(7),2.4,1.9,1.6,C1);R(m(7)-.8,2.1,1.6,.5,'#6e1608');E(m(6.4),1.7,.6,.4,C3)}
  E(8.5,7.6,6.2,3.6,C2);E(8.5,7,6,3.1,C1);E(7,5.6,3,1,C3);
  R(6.5,2.8,.5,2.6,C2);R(10,2.8,.5,2.6,C2);E(6.8,2.6,1.1,1.1,'#fff');E(10.3,2.6,1.1,1.1,'#fff');R(7,2.4,.5,.5,'#111');R(10.5,2.4,.5,.5,'#111');R(7.6,8.4,2,.5,'#6e1608')}
-function urchin(f){for(let k=0;k<18;k++){const a=k/18*Math.PI*2+(f?.17:0);L(7+Math.cos(a)*4,7+Math.sin(a)*4,7+Math.cos(a)*6.8,7+Math.sin(a)*6.8,k%2?'#c79bf0':'#9b6ad0')}
- E(7,7,4.7,4.7,'#55287a');E(6.7,6.6,4.2,4.1,'#7a3fa3');E(5.4,5,1.7,1,'#b07ad6');
- E(5.4,7.2,1,1.2,'#fff');E(8.6,7.2,1,1.2,'#fff');R(5.6,7.2,.5,.5,'#111');R(8.8,7.2,.5,.5,'#111');R(6,9.4,2,.5,'#2a1040');R(5.5,9,.5,.5,'#2a1040');R(8,9,.5,.5,'#2a1040')}
+function urchin(f){/* pilgrimsmussla (scallop) */const A='#f7a35c',B='#d9733a',C='#ffd9a8',D='#c45f2c';
+ E(7.5,10.2,6.4,2.4,B);if(f){E(7.5,9.6,5.8,1.1,'#7a2a1a');for(let i=0;i<6;i++)E(3+i*1.8,9.5,.38,.38,'#3fb0ff')}
+ E(7.5,5.6,7.2,5.2,A);for(let y=6.8;y<12;y+=.25){const hw=6.9*(1-(y-6.8)/5.2)+1;R(7.5-hw,y,hw*2,.25,A)}
+ for(let k=0;k<9;k++){const a=-1.3+k*.325;L(7.5,11.2,7.5+Math.sin(a)*6.8,5.6-Math.cos(a)*5,k%2?C:D,.45)}
+ for(let k=0;k<9;k++){const a=-1.3+k*.325;E(7.5+Math.sin(a)*6.9,5.6-Math.cos(a)*5.1,.9,.6,C)}
+ R(3.6,11.2,7.8,1.7,B);R(3.6,11.2,7.8,.4,C);
+ E(5.4,6.6,1.1,1.25,'#fff');E(9.6,6.6,1.1,1.25,'#fff');R(5.6,6.7,.55,.6,'#111');R(9.8,6.7,.55,.6,'#111');R(6.6,8.8,1.8,.45,'#7a2a1a');R(6.2,8.4,.45,.45,'#7a2a1a');R(8.4,8.4,.45,.45,'#7a2a1a')}
 function lang(f){const A='#f4a07a',B='#c8644a',C='#ffd3bd',D='#a84a34';
  for(let i=0;i<4;i++)L(9+i*2,8,8.4+i*2+(f?.7:0),10.6,B,.5);
  E(1.8,6.2,1.8,2.4,B);R(0,4.4,1.4,3.6,A);
@@ -157,7 +161,7 @@ const mk2=(w,h,fn)=>[sprite(w,h,()=>fn(0)),sprite(w,h,()=>fn(1))];
 const CR=[
  {name:'RÄKA',w:16,h:10,f:mk2(16,10,shrimp)},
  {name:'KRABBA',w:17,h:12,f:mk2(17,12,crab)},
- {name:'SJÖBORRE',w:14,h:14,f:mk2(14,14,urchin)},
+ {name:'PILGRIMSMUSSLA',w:15,h:13,f:mk2(15,13,urchin)},
  {name:'HAVSKRÄFTA',w:24,h:11,f:mk2(24,11,lang)},
  {name:'HUMMER',w:28,h:14,f:mk2(28,14,f=>lobster(f,BLUE))}
 ];
@@ -291,7 +295,7 @@ let P={x:PX,y:GY,vy:0,on:true,duck:false,inv:0,jt:0};
 let jq=0,jh=false,dk=false;
 const SPD=[1.6,1.95,2.3,2.65,3.0],LEN=[1320,1320,1320,1320,1500];
 const POOL=[['rock','weed','fishG','rock'],['rock','weed','wobL','fishG','coral'],['rock','hang','coral','fishL','wobL','weed'],['rock','hang','coral','puff','wobL','fishL','hang','weed'],['hang','coral','puff','wobL','fishG','fishL','rock','hang','wobL']];
-const ART=['EN RÄKA','EN KRABBA','EN SJÖBORRE','EN HAVSKRÄFTA','EN HUMMER'];
+const ART=['EN RÄKA','EN KRABBA','EN PILGRIMSMUSSLA','EN HAVSKRÄFTA','EN HUMMER'];
 const SCN={trap:{len:120,next:'boat'},boat:{len:240,next:'harbor'},harbor:{len:280,next:'kitchen'},kitchen:{len:210,next:'waiter'},waiter:{len:230,next:'served'}};
 const bubbles=Array.from({length:22},(_,i)=>({x:hash(i)*400,y:hash(i+50)*H,r:hash(i+9)<.3?1.2:.6,s:.2+hash(i+3)*.4}));
 const schools=Array.from({length:3},(_,i)=>({x:hash(i+20)*400,y:30+hash(i+40)*80,s:.2+hash(i+60)*.3,n:5+i,c:['#cfe3f2','#ffd166','#9fd8c8'][i]}));
