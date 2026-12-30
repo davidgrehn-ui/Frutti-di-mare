@@ -491,7 +491,7 @@ function drawTitle(){drawSea();vignette();
  let x=W/2-80;CR.forEach((c,i)=>{const fr=Math.floor(frame/8+i);put(c.f[fr%2],x,GY-c.h-(fr%4===0?1:0));x+=c.w+5});
  txt('>',x+2,GY-12,'#fff');put(COOKED,x+12,GY-14);
  txt('HÅLL INNE = SVÄVA',W/2,122,'#bfe6ff');
- if(best>0)txt('REKORD '+best,W/2,133,'#7ef0a0')}
+ if(best>0)txt('REKORD '+best,W/2,133,'#7ef0a0');txt('version 30 dec 11:10',4+insL,H-10,'#ffffff99',5,'left','#0b1f3a')}
 
 function drawDead(){drawSea();obs.forEach(drawObs);
  const c=CR[stage];g.save();g.translate(P.x+c.w/2,P.y-c.h/2);g.scale(1,-1);put(c.f[0],-c.w/2,-c.h/2);g.restore();
@@ -833,7 +833,7 @@ fbRefresh();setInterval(()=>{if(!hs.hidden||state==='title')fbRefresh()},20000);
 
 /* ---------- boot ---------- */
 resize();requestAnimationFrame(loop);
-if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+if('serviceWorker' in navigator){let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloaded||state==='play')return;reloaded=true;location.reload()});addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{r.update();document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})})}).catch(()=>{}))}
 }
 
 </script>
