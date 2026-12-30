@@ -135,12 +135,15 @@ function crab(f){const C1='#ee4b2b',C2='#b52e1a',C3='#ff8a6a';
 function urchin(f){for(let k=0;k<18;k++){const a=k/18*Math.PI*2+(f?.17:0);L(7+Math.cos(a)*4,7+Math.sin(a)*4,7+Math.cos(a)*6.8,7+Math.sin(a)*6.8,k%2?'#c79bf0':'#9b6ad0')}
  E(7,7,4.7,4.7,'#55287a');E(6.7,6.6,4.2,4.1,'#7a3fa3');E(5.4,5,1.7,1,'#b07ad6');
  E(5.4,7.2,1,1.2,'#fff');E(8.6,7.2,1,1.2,'#fff');R(5.6,7.2,.5,.5,'#111');R(8.8,7.2,.5,.5,'#111');R(6,9.4,2,.5,'#2a1040');R(5.5,9,.5,.5,'#2a1040');R(8,9,.5,.5,'#2a1040')}
-function lang(f){const A='#e08a2e',B='#a35a17',Y='#ffd166',Lt='#ffb866';
- for(let i=0;i<5;i++)L(8+i*2,8,7.4+i*2+(f?.7:0),10,B);
- E(1.8,6,1.8,2.6,B);R(0,4,1.5,4,'#c4701f');
- for(let i=0;i<5;i++){const x=4.2+i*2.3;E(x,6,1.6,2.5,A);R(x+1.1,4,.5,4,B);E(x,4.6,.6,.5,Y)}
- E(16,5.7,3.8,3,A);E(15.5,4.2,2.5,1,Lt);[[13.5,3.2],[15,2.8],[16.6,2.9],[18,3.5]].forEach(p=>R(p[0],p[1],.5,.5,Y));
- R(18.3,4.4,1,1,'#111');R(18.5,4.4,.5,.5,'#fff');L(18.5,3.6,22,.2,B,.8);L(19,4.4,22,2.4,B,.8);L(19.5,6,21.5,7.5,B)}
+function lang(f){const A='#f4a07a',B='#c8644a',C='#ffd3bd',D='#a84a34';
+ for(let i=0;i<4;i++)L(9+i*2,8,8.4+i*2+(f?.7:0),10.6,B,.5);
+ E(1.8,6.2,1.8,2.4,B);R(0,4.4,1.4,3.6,A);
+ for(let i=0;i<5;i++){const x=4+i*2.1;E(x,6.3,1.5,2.2,A);R(x+.9,4.5,.4,3.6,B);E(x-.2,5.1,.8,.5,C)}
+ E(15,5.9,3.7,2.6,A);E(14.4,4.7,2.4,.9,C);[[13,3.8],[14.6,3.4],[16.2,3.6]].forEach(p=>R(p[0],p[1],.4,.4,D));
+ L(18.4,3.8,23.8,1,D,.4);L(18.6,4.5,23.8,3,D,.4);
+ L(16.4,6.6,19.6,6,B,.7);E(21.2,5.9,1.9,.7,A);L(19.8,5.4,23.2,5.1,A,.6);
+ L(17,7.2,20,8.4,B,.8);E(22,8.5,2.3,.9,A);L(20.4,7.8,24,7.4,A,.7);E(21.6,8.2,.9,.35,C);
+ E(18,4.5,1,1,'#111');R(17.8,4.1,.45,.45,'#fff')}
 const BLUE={a:'#2f62b0',b:'#1b3b78',c:'#7aa6e0'},RED={a:'#e8402a',b:'#9e1c10',c:'#ff9a7a'};
 function lobster(f,p){const{a,b,c}=p;
  for(let i=0;i<4;i++)L(10+i*2.4,10.5,9.4+i*2.4+(f?.8:0),13.8,b,.6);
@@ -155,7 +158,7 @@ const CR=[
  {name:'RÄKA',w:16,h:10,f:mk2(16,10,shrimp)},
  {name:'KRABBA',w:17,h:12,f:mk2(17,12,crab)},
  {name:'SJÖBORRE',w:14,h:14,f:mk2(14,14,urchin)},
- {name:'LANGUSTER',w:22,h:10,f:mk2(22,10,lang)},
+ {name:'HAVSKRÄFTA',w:24,h:11,f:mk2(24,11,lang)},
  {name:'HUMMER',w:28,h:14,f:mk2(28,14,f=>lobster(f,BLUE))}
 ];
 const COOKED=sprite(28,14,()=>lobster(0,RED));
@@ -288,7 +291,7 @@ let P={x:PX,y:GY,vy:0,on:true,duck:false,inv:0,jt:0};
 let jq=0,jh=false,dk=false;
 const SPD=[1.6,1.95,2.3,2.65,3.0],LEN=[1320,1320,1320,1320,1500];
 const POOL=[['rock','weed','fishG','rock'],['rock','weed','wobL','fishG','coral'],['rock','hang','coral','fishL','wobL','weed'],['rock','hang','coral','puff','wobL','fishL','hang','weed'],['hang','coral','puff','wobL','fishG','fishL','rock','hang','wobL']];
-const ART=['EN RÄKA','EN KRABBA','EN SJÖBORRE','EN LANGUSTER','EN HUMMER'];
+const ART=['EN RÄKA','EN KRABBA','EN SJÖBORRE','EN HAVSKRÄFTA','EN HUMMER'];
 const SCN={trap:{len:120,next:'boat'},boat:{len:240,next:'harbor'},harbor:{len:280,next:'kitchen'},kitchen:{len:210,next:'waiter'},waiter:{len:230,next:'served'}};
 const bubbles=Array.from({length:22},(_,i)=>({x:hash(i)*400,y:hash(i+50)*H,r:hash(i+9)<.3?1.2:.6,s:.2+hash(i+3)*.4}));
 const schools=Array.from({length:3},(_,i)=>({x:hash(i+20)*400,y:30+hash(i+40)*80,s:.2+hash(i+60)*.3,n:5+i,c:['#cfe3f2','#ffd166','#9fd8c8'][i]}));
